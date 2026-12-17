@@ -6,6 +6,10 @@ pipeline {
         
     agent any   // le build tourne sur le contrôleur Jenkins (la VM)
 
+    options {
+        disableConcurrentBuilds()   // un seul build à la fois par branche
+    }
+
     environment {
         DOCKER_ID    = "rbikadal"            // compte DockerHub
         MOVIE_IMAGE  = "movie-service"       // 2 images au lieu d'une seule dans le cours
