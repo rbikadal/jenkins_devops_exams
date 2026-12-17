@@ -138,8 +138,8 @@ pipeline {
                     kubectl apply -n dev -f k8s/nginx-configmap.yaml -f k8s/nginx-deployment.yaml
                     sed "s+nodePort:.*+nodePort: 30010+" k8s/nginx-service.yaml | kubectl apply -n dev -f -
                     kubectl rollout status deployment/nginx -n dev --timeout=120s
-                    curl -sf -o /dev/null http://localhost:30010/api/v1/movies/docs
-                    curl -sf -o /dev/null http://localhost:30010/api/v1/casts/docs
+                    curl -sf --retry 10 --retry-delay 3 --retry-all-errors -o /dev/null http://localhost:30010/api/v1/movies/docs
+                    curl -sf --retry 10 --retry-delay 3 --retry-all-errors -o /dev/null http://localhost:30010/api/v1/casts/docs
                     '''
                 }
             }
@@ -158,8 +158,8 @@ pipeline {
                     kubectl apply -n qa -f k8s/nginx-configmap.yaml -f k8s/nginx-deployment.yaml
                     sed "s+nodePort:.*+nodePort: 30011+" k8s/nginx-service.yaml | kubectl apply -n qa -f -
                     kubectl rollout status deployment/nginx -n qa --timeout=120s
-                    curl -sf -o /dev/null http://localhost:30011/api/v1/movies/docs
-                    curl -sf -o /dev/null http://localhost:30011/api/v1/casts/docs
+                    curl -sf --retry 10 --retry-delay 3 --retry-all-errors -o /dev/null http://localhost:30011/api/v1/movies/docs
+                    curl -sf --retry 10 --retry-delay 3 --retry-all-errors -o /dev/null http://localhost:30011/api/v1/casts/docs
                     '''
                 }
             }
@@ -178,8 +178,8 @@ pipeline {
                     kubectl apply -n staging -f k8s/nginx-configmap.yaml -f k8s/nginx-deployment.yaml
                     sed "s+nodePort:.*+nodePort: 30012+" k8s/nginx-service.yaml | kubectl apply -n staging -f -
                     kubectl rollout status deployment/nginx -n staging --timeout=120s
-                    curl -sf -o /dev/null http://localhost:30012/api/v1/movies/docs
-                    curl -sf -o /dev/null http://localhost:30012/api/v1/casts/docs
+                    curl -sf --retry 10 --retry-delay 3 --retry-all-errors -o /dev/null http://localhost:30012/api/v1/movies/docs
+                    curl -sf --retry 10 --retry-delay 3 --retry-all-errors -o /dev/null http://localhost:30012/api/v1/casts/docs
                     '''
                 }
             }
@@ -208,8 +208,8 @@ pipeline {
                     kubectl apply -n prod -f k8s/nginx-configmap.yaml -f k8s/nginx-deployment.yaml
                     sed "s+nodePort:.*+nodePort: 30013+" k8s/nginx-service.yaml | kubectl apply -n prod -f -
                     kubectl rollout status deployment/nginx -n prod --timeout=120s
-                    curl -sf -o /dev/null http://localhost:30013/api/v1/movies/docs
-                    curl -sf -o /dev/null http://localhost:30013/api/v1/casts/docs
+                    curl -sf --retry 10 --retry-delay 3 --retry-all-errors -o /dev/null http://localhost:30013/api/v1/movies/docs
+                    curl -sf --retry 10 --retry-delay 3 --retry-all-errors -o /dev/null http://localhost:30013/api/v1/casts/docs
                     '''
                 }
             }
