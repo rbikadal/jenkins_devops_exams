@@ -4,3 +4,4 @@ fastapi==0.48.0
 SQLAlchemy==1.3.13
 uvicorn==0.11.2
 httpx==0.11.1
+uvloop==0.21.0
